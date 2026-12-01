@@ -142,7 +142,7 @@ pub mod kv_events_client {
         ///
         /// INVALID_ARGUMENT: this listener does not serve the rank.
         /// FAILED_PRECONDITION: the scheduler publishes no KV cache events over ZMQ,
-        /// or `grpc_snapshot` is false in its KV events config.
+        /// or `grpc_snapshot` is off (the default) in its KV events config.
         /// UNAVAILABLE: the snapshot is behind the stream (retry), or the server is
         /// shutting down.
         pub async fn get_kv_snapshot(
@@ -222,7 +222,7 @@ pub mod kv_events_server {
         ///
         /// INVALID_ARGUMENT: this listener does not serve the rank.
         /// FAILED_PRECONDITION: the scheduler publishes no KV cache events over ZMQ,
-        /// or `grpc_snapshot` is false in its KV events config.
+        /// or `grpc_snapshot` is off (the default) in its KV events config.
         /// UNAVAILABLE: the snapshot is behind the stream (retry), or the server is
         /// shutting down.
         async fn get_kv_snapshot(

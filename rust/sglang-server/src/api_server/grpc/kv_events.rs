@@ -37,7 +37,7 @@ pub(crate) struct KvEventsService {
     /// `None` when this listener's scheduler publishes no KV events over ZMQ.
     relay: Option<Arc<KvEventRelay>>,
     /// The device cache's blocks, kept by `follow_blocks`, and the number after
-    /// the last batch folded into them; `None` when `grpc_snapshot` is false.
+    /// the last batch folded into them; `None` unless `grpc_snapshot` is on.
     blocks: Option<(Arc<Mutex<Blocks>>, watch::Receiver<u64>)>,
     /// Held while a snapshot is sent: each holds a copy of `blocks`.
     snapshot_gate: Arc<tokio::sync::Mutex<()>>,
@@ -114,7 +114,8 @@ impl KvEvents for KvEventsService {
         let relay = self.relay_for(request.into_inner().data_parallel_rank)?;
         let (blocks, mut folded_to) = self.blocks.clone().ok_or_else(|| {
             Status::failed_precondition(
-                "KV cache snapshots are off: `grpc_snapshot` is false in --kv-events-config",
+                "KV cache snapshots are off, as by default; turn them on with \
+                 `\"grpc_snapshot\": true` in --kv-events-config",
             )
         })?;
         // A client that subscribed before this call drops the batches below the

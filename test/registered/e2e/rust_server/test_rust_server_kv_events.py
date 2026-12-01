@@ -142,7 +142,11 @@ class TestRustServerKvEvents(CustomTestCase):
         cls.process = None
         cls.zmq_port = get_free_port()
         cls.grpc_port = get_free_port()
-        kv_events_config = {"publisher": "zmq", "endpoint": f"tcp://*:{cls.zmq_port}"}
+        kv_events_config = {
+            "publisher": "zmq",
+            "endpoint": f"tcp://*:{cls.zmq_port}",
+            "grpc_snapshot": True,
+        }
         cls.process = popen_launch_server(
             DEFAULT_SMALL_MODEL_NAME_FOR_TEST,
             DEFAULT_URL_FOR_TEST,

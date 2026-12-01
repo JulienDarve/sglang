@@ -762,7 +762,7 @@ class KVEventsConfig(BaseModel):
     and, for requests with mm_routing_labels, mm_routing_spans.
     """
 
-    grpc_snapshot: bool = True
+    grpc_snapshot: bool = False
     """Whether the Rust server serves `GetKvSnapshot` on its gRPC port. It then
     keeps the blocks of the device cache, with their token ids, in memory.
     """
